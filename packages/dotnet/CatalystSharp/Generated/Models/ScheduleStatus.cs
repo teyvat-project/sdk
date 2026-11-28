@@ -46,7 +46,7 @@ public sealed partial class ScheduleStatus
     public required global::System.Collections.Generic.List<ScheduleStatusMediaItem> Media { get; set; }
 
     [global::System.Text.Json.Serialization.JsonPropertyName("publishAt")]
-    public required string? PublishAt { get; set; }
+    public required global::System.DateTimeOffset? PublishAt { get; set; }
 
     [global::System.Text.Json.Serialization.JsonPropertyName("splitIntervalMinutes")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]

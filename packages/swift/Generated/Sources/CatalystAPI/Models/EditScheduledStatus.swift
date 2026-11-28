@@ -9,9 +9,9 @@ public struct EditScheduledStatus: Codable, Hashable, Sendable {
     public var passphrase: String?
     public var isNsfw: Bool?
     public var isSpoiler: Bool?
-    public var publishAt: String?
+    public var publishAt: Date?
 
-    public init(description: String? = nil, privacy: EditScheduledStatusPrivacy? = nil, passphrase: String? = nil, isNsfw: Bool? = nil, isSpoiler: Bool? = nil, publishAt: String? = nil) {
+    public init(description: String? = nil, privacy: EditScheduledStatusPrivacy? = nil, passphrase: String? = nil, isNsfw: Bool? = nil, isSpoiler: Bool? = nil, publishAt: Date? = nil) {
         self.description = description
         self.privacy = privacy
         self.passphrase = passphrase
@@ -36,7 +36,7 @@ public struct EditScheduledStatus: Codable, Hashable, Sendable {
         self.passphrase = try container.decodeIfPresent(String.self, forKey: .passphrase)
         self.isNsfw = try container.decodeIfPresent(Bool.self, forKey: .isNsfw)
         self.isSpoiler = try container.decodeIfPresent(Bool.self, forKey: .isSpoiler)
-        self.publishAt = try container.decodeIfPresent(String.self, forKey: .publishAt)
+        self.publishAt = try container.decodeIfPresent(Date.self, forKey: .publishAt)
     }
 
     public func encode(to encoder: any Encoder) throws {

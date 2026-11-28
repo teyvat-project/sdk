@@ -15,10 +15,10 @@ public struct ScheduleStatus: Codable, Hashable, Sendable {
     public var passphrase: String?
     public var weeklyThemeId: String?
     public var media: [ScheduleStatusMediaItem]
-    public var publishAt: String?
+    public var publishAt: Date?
     public var splitIntervalMinutes: Int?
 
-    public init(description: String, isNsfw: Bool, isSpoiler: Bool, isSubmitToWeeklyTheme: Bool? = nil, isHidingLikeAndViewCount: Bool, isPrivateMetadata: Bool? = nil, isAllowComments: Bool, privacy: ScheduleStatusPrivacy? = nil, passphrase: String? = nil, weeklyThemeId: String? = nil, media: [ScheduleStatusMediaItem], publishAt: String?, splitIntervalMinutes: Int? = nil) {
+    public init(description: String, isNsfw: Bool, isSpoiler: Bool, isSubmitToWeeklyTheme: Bool? = nil, isHidingLikeAndViewCount: Bool, isPrivateMetadata: Bool? = nil, isAllowComments: Bool, privacy: ScheduleStatusPrivacy? = nil, passphrase: String? = nil, weeklyThemeId: String? = nil, media: [ScheduleStatusMediaItem], publishAt: Date?, splitIntervalMinutes: Int? = nil) {
         self.description = description
         self.isNsfw = isNsfw
         self.isSpoiler = isSpoiler
@@ -63,7 +63,7 @@ public struct ScheduleStatus: Codable, Hashable, Sendable {
         self.passphrase = try container.decodeIfPresent(String.self, forKey: .passphrase)
         self.weeklyThemeId = try container.decodeIfPresent(String.self, forKey: .weeklyThemeId)
         self.media = try container.decode([ScheduleStatusMediaItem].self, forKey: .media)
-        self.publishAt = try container.decodeIfPresent(String.self, forKey: .publishAt)
+        self.publishAt = try container.decodeIfPresent(Date.self, forKey: .publishAt)
         self.splitIntervalMinutes = try container.decodeIfPresent(Int.self, forKey: .splitIntervalMinutes)
     }
 

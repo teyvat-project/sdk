@@ -7,15 +7,15 @@ public struct SmartAlbum: Codable, Hashable, Sendable {
     public var title: String
     public var description: String?
     public var hashtags: [String]
-    public var since: String?
-    public var until: String?
+    public var since: Date?
+    public var until: Date?
     public var isAllowNsfw: Bool?
     public var isAllowOthers: Bool?
     public var isPublic: Bool?
     public var mode: SmartAlbumMode?
     public var ogpImageUrl: String?
 
-    public init(title: String, description: String? = nil, hashtags: [String], since: String? = nil, until: String? = nil, isAllowNsfw: Bool? = nil, isAllowOthers: Bool? = nil, isPublic: Bool? = nil, mode: SmartAlbumMode? = nil, ogpImageUrl: String? = nil) {
+    public init(title: String, description: String? = nil, hashtags: [String], since: Date? = nil, until: Date? = nil, isAllowNsfw: Bool? = nil, isAllowOthers: Bool? = nil, isPublic: Bool? = nil, mode: SmartAlbumMode? = nil, ogpImageUrl: String? = nil) {
         self.title = title
         self.description = description
         self.hashtags = hashtags
@@ -46,8 +46,8 @@ public struct SmartAlbum: Codable, Hashable, Sendable {
         self.title = try container.decode(String.self, forKey: .title)
         self.description = try container.decodeIfPresent(String.self, forKey: .description)
         self.hashtags = try container.decode([String].self, forKey: .hashtags)
-        self.since = try container.decodeIfPresent(String.self, forKey: .since)
-        self.until = try container.decodeIfPresent(String.self, forKey: .until)
+        self.since = try container.decodeIfPresent(Date.self, forKey: .since)
+        self.until = try container.decodeIfPresent(Date.self, forKey: .until)
         self.isAllowNsfw = try container.decodeIfPresent(Bool.self, forKey: .isAllowNsfw)
         self.isAllowOthers = try container.decodeIfPresent(Bool.self, forKey: .isAllowOthers)
         self.isPublic = try container.decodeIfPresent(Bool.self, forKey: .isPublic)

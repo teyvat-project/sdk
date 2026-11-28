@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Natsuneko Laboratory API",
-    "version": "2026.11.24"
+    "version": "2026.11.28"
   },
   "servers": [
     {
@@ -3212,7 +3212,8 @@
             "enum": [
               "screen-name-required",
               "suspended",
-              "account-deleted"
+              "account-deleted",
+              null
             ]
           }
         },
@@ -3292,7 +3293,8 @@
             ],
             "enum": [
               "per-post",
-              "page-only"
+              "page-only",
+              null
             ]
           },
           "colophonText": {
@@ -3428,7 +3430,8 @@
             ],
             "enum": [
               "per-post",
-              "page-only"
+              "page-only",
+              null
             ]
           },
           "colophonText": {
@@ -9012,7 +9015,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "date-time"
           }
         }
       },
@@ -9105,7 +9109,8 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "date-time"
           },
           "splitIntervalMinutes": {
             "type": "integer"
@@ -9579,13 +9584,15 @@
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "date-time"
           },
           "until": {
             "type": [
               "string",
               "null"
-            ]
+            ],
+            "format": "date-time"
           },
           "isAllowNsfw": {
             "type": "boolean"

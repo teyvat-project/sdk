@@ -19,11 +19,11 @@ public sealed partial class SmartAlbum
 
     [global::System.Text.Json.Serialization.JsonPropertyName("since")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public string? Since { get; set; }
+    public global::System.DateTimeOffset? Since { get; set; }
 
     [global::System.Text.Json.Serialization.JsonPropertyName("until")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public string? Until { get; set; }
+    public global::System.DateTimeOffset? Until { get; set; }
 
     [global::System.Text.Json.Serialization.JsonPropertyName("isAllowNsfw")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]

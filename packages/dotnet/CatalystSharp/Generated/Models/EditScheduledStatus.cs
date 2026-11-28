@@ -29,5 +29,5 @@ public sealed partial class EditScheduledStatus
 
     [global::System.Text.Json.Serialization.JsonPropertyName("publishAt")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
-    public string? PublishAt { get; set; }
+    public global::System.DateTimeOffset? PublishAt { get; set; }
 }
