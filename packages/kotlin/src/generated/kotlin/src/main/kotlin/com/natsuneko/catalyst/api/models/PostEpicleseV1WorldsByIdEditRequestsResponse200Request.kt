@@ -8,13 +8,9 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-public data class MetadataEventGroup(
+public data class PostEpicleseV1WorldsByIdEditRequestsResponse200Request(
     @SerialName("id")
-    public val id: String? = null,
-    @SerialName("platformIdentifier")
-    public val platformIdentifier: String,
-    @SerialName("platform")
-    public val platform: String,
-    @SerialName("name")
-    public val name: String,
+    public val id: String,
+    @SerialName("state")
+    public val state: PostEpicleseV1WorldsByIdEditRequestsResponse200RequestState,
 )

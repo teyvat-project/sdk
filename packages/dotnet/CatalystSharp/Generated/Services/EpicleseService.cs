@@ -400,7 +400,7 @@ public sealed partial class EpicleseService
     ///
     /// データカタログに著者を登録します
     /// </summary>
-    public async global::System.Threading.Tasks.Task<PostEpicleseV1AuthorsResponse200> PostEpicleseV1AuthorsAsync(MetadataAuthor? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    public async global::System.Threading.Tasks.Task<PostEpicleseV1AuthorsResponse200> PostEpicleseV1AuthorsAsync(EpicleseCreateAuthorRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
         => (await PostEpicleseV1AuthorsWithResponseAsync(body, requestOptions, cancellationToken).ConfigureAwait(false)).Data;
 
     /// <summary>
@@ -408,10 +408,10 @@ public sealed partial class EpicleseService
     ///
     /// データカタログに著者を登録します
     /// </summary>
-    public global::System.Threading.Tasks.Task<ApiResult<PostEpicleseV1AuthorsResponse200>> PostEpicleseV1AuthorsWithResponseAsync(MetadataAuthor? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    public global::System.Threading.Tasks.Task<ApiResult<PostEpicleseV1AuthorsResponse200>> PostEpicleseV1AuthorsWithResponseAsync(EpicleseCreateAuthorRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
     {
         var values = new RequestValues();
-        if (body is not null) values.JsonBody(body, ApiJsonContext.Default.MetadataAuthor);
+        if (body is not null) values.JsonBody(body, ApiJsonContext.Default.EpicleseCreateAuthorRequest);
         return _core.SendAsync(PostEpicleseV1AuthorsSpec, values, ResponseDecoder.Json(ApiJsonContext.Default.PostEpicleseV1AuthorsResponse200), PostEpicleseV1AuthorsErrors, requestOptions, cancellationToken);
     }
 
@@ -433,7 +433,7 @@ public sealed partial class EpicleseService
     ///
     /// データカタログにイベントを登録します
     /// </summary>
-    public async global::System.Threading.Tasks.Task<PostEpicleseV1EventsResponse200> PostEpicleseV1EventsAsync(MetadataEvent? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    public async global::System.Threading.Tasks.Task<PostEpicleseV1EventsResponse200> PostEpicleseV1EventsAsync(EpicleseCreateEventRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
         => (await PostEpicleseV1EventsWithResponseAsync(body, requestOptions, cancellationToken).ConfigureAwait(false)).Data;
 
     /// <summary>
@@ -441,10 +441,10 @@ public sealed partial class EpicleseService
     ///
     /// データカタログにイベントを登録します
     /// </summary>
-    public global::System.Threading.Tasks.Task<ApiResult<PostEpicleseV1EventsResponse200>> PostEpicleseV1EventsWithResponseAsync(MetadataEvent? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    public global::System.Threading.Tasks.Task<ApiResult<PostEpicleseV1EventsResponse200>> PostEpicleseV1EventsWithResponseAsync(EpicleseCreateEventRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
     {
         var values = new RequestValues();
-        if (body is not null) values.JsonBody(body, ApiJsonContext.Default.MetadataEvent);
+        if (body is not null) values.JsonBody(body, ApiJsonContext.Default.EpicleseCreateEventRequest);
         return _core.SendAsync(PostEpicleseV1EventsSpec, values, ResponseDecoder.Json(ApiJsonContext.Default.PostEpicleseV1EventsResponse200), PostEpicleseV1EventsErrors, requestOptions, cancellationToken);
     }
 
@@ -599,4 +599,42 @@ public sealed partial class EpicleseService
 
     private static readonly ErrorDecoders PostEpicleseV1WorldsErrors = new ErrorDecoders()
         .Json("400", ApiJsonContext.Default.ErrorResponse);
+
+    /// <summary>
+    /// POST /epiclese/v1/worlds/{id}/edit-requests
+    ///
+    /// ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<PostEpicleseV1WorldsByIdEditRequestsResponse200> PostEpicleseV1WorldsByIdEditRequestsAsync(string id, EpicleseCreateWorldEditRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+        => (await PostEpicleseV1WorldsByIdEditRequestsWithResponseAsync(id, body, requestOptions, cancellationToken).ConfigureAwait(false)).Data;
+
+    /// <summary>
+    /// POST /epiclese/v1/worlds/{id}/edit-requests
+    ///
+    /// ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+    /// </summary>
+    public global::System.Threading.Tasks.Task<ApiResult<PostEpicleseV1WorldsByIdEditRequestsResponse200>> PostEpicleseV1WorldsByIdEditRequestsWithResponseAsync(string id, EpicleseCreateWorldEditRequest? body = null, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var values = new RequestValues()
+            .Path("id", id, ApiJsonContext.Default.String);
+        if (body is not null) values.JsonBody(body, ApiJsonContext.Default.EpicleseCreateWorldEditRequest);
+        return _core.SendAsync(PostEpicleseV1WorldsByIdEditRequestsSpec, values, ResponseDecoder.Json(ApiJsonContext.Default.PostEpicleseV1WorldsByIdEditRequestsResponse200), PostEpicleseV1WorldsByIdEditRequestsErrors, requestOptions, cancellationToken);
+    }
+
+    private static readonly OperationSpec PostEpicleseV1WorldsByIdEditRequestsSpec = new(
+        "postEpicleseV1WorldsByIdEditRequests",
+        global::System.Net.Http.HttpMethod.Post,
+        "/epiclese/v1/worlds/{id}/edit-requests",
+        ["epiclese"],
+        [new SecurityRequirement([new SecurityScheme("bearerAuth", [])])],
+        [new ParamSpec("id", ParamLocation.Path, ParamStyle.Simple, false)],
+        BodyKind.Json, "application/json",
+        new global::System.Collections.Generic.Dictionary<string, ResponseKind> { ["200"] = ResponseKind.Json, ["400"] = ResponseKind.Json, ["401"] = ResponseKind.Json, ["403"] = ResponseKind.Json, ["404"] = ResponseKind.Json, ["409"] = ResponseKind.Json });
+
+    private static readonly ErrorDecoders PostEpicleseV1WorldsByIdEditRequestsErrors = new ErrorDecoders()
+        .Json("400", ApiJsonContext.Default.ErrorResponse)
+        .Json("401", ApiJsonContext.Default.ErrorResponse)
+        .Json("403", ApiJsonContext.Default.ErrorResponse)
+        .Json("404", ApiJsonContext.Default.ErrorResponse)
+        .Json("409", ApiJsonContext.Default.ErrorResponse);
 }

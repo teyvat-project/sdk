@@ -3,13 +3,13 @@
 import Foundation
 import CatalystAPICore
 
-public struct MetadataEventGroup: Codable, Hashable, Sendable {
+public struct EpicleseCreateAuthorRequest: Codable, Hashable, Sendable {
     public var id: UUID?
     public var platformIdentifier: String
-    public var platform: String
+    public var platform: String?
     public var name: String
 
-    public init(id: UUID? = nil, platformIdentifier: String, platform: String, name: String) {
+    public init(id: UUID? = nil, platformIdentifier: String, platform: String? = nil, name: String) {
         self.id = id
         self.platformIdentifier = platformIdentifier
         self.platform = platform
@@ -27,7 +27,7 @@ public struct MetadataEventGroup: Codable, Hashable, Sendable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         self.id = try container.decodeIfPresent(UUID.self, forKey: .id)
         self.platformIdentifier = try container.decode(String.self, forKey: .platformIdentifier)
-        self.platform = try container.decode(String.self, forKey: .platform)
+        self.platform = try container.decodeIfPresent(String.self, forKey: .platform)
         self.name = try container.decode(String.self, forKey: .name)
     }
 
@@ -35,7 +35,7 @@ public struct MetadataEventGroup: Codable, Hashable, Sendable {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encodeIfPresent(id, forKey: .id)
         try container.encode(platformIdentifier, forKey: .platformIdentifier)
-        try container.encode(platform, forKey: .platform)
+        try container.encodeIfPresent(platform, forKey: .platform)
         try container.encode(name, forKey: .name)
     }
 }

@@ -1960,6 +1960,22 @@ public struct CatalystService: Sendable {
         return try await core.send(Self.getCatalystV1WorldsByIdSpec, values, decoder: .json(GetCatalystV1WorldsByIdResponse200.self), errors: Self.getCatalystV1WorldsByIdErrors, options: options)
     }
 
+    /// GET /catalyst/v1/wrapped/{year}
+    ///
+    /// ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+    public func getCatalystV1WrappedByYear(year: String, options: RequestOptions? = nil) async throws -> GetCatalystV1WrappedByYearResponse200 {
+        try await getCatalystV1WrappedByYearWithResponse(year: year, options: options).data
+    }
+
+    /// GET /catalyst/v1/wrapped/{year}
+    ///
+    /// ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+    public func getCatalystV1WrappedByYearWithResponse(year: String, options: RequestOptions? = nil) async throws -> ApiResult<GetCatalystV1WrappedByYearResponse200> {
+        var values = RequestValues()
+        try values.path("year", year)
+        return try await core.send(Self.getCatalystV1WrappedByYearSpec, values, decoder: .json(GetCatalystV1WrappedByYearResponse200.self), errors: Self.getCatalystV1WrappedByYearErrors, options: options)
+    }
+
     /// PATCH /catalyst/v1/album/by/id/{id}
     ///
     /// アルバム情報を更新する
@@ -5268,6 +5284,24 @@ extension CatalystService {
     )
 
     static let getCatalystV1WorldsByIdErrors = ErrorDecoders()
+        .json("404", ErrorResponse.self)
+
+    static let getCatalystV1WrappedByYearSpec = OperationSpec(
+        operationName: "getCatalystV1WrappedByYear",
+        method: .get,
+        path: "/catalyst/v1/wrapped/{year}",
+        tags: ["catalyst"],
+        security: [
+            SecurityRequirement([SecurityScheme("bearerAuth", scopes: ["catalyst:statuses:read"])]),
+        ],
+        params: [
+            ParamSpec("year", .path, .simple, explode: false),
+        ],
+        responses: ["200": .json, "401": .json, "404": .json]
+    )
+
+    static let getCatalystV1WrappedByYearErrors = ErrorDecoders()
+        .json("401", ErrorResponse.self)
         .json("404", ErrorResponse.self)
 
     static let patchCatalystV1AlbumByIdByIdSpec = OperationSpec(

@@ -3,7 +3,7 @@
 import Foundation
 import CatalystAPICore
 
-public struct MetadataEvent: Codable, Hashable, Sendable {
+public struct EpicleseCreateEventRequest: Codable, Hashable, Sendable {
     public var id: UUID?
     public var platformIdentifier: String
     public var platform: String
@@ -11,9 +11,9 @@ public struct MetadataEvent: Codable, Hashable, Sendable {
     public var seriesIdentifier: String?
     public var startsAt: Date
     public var endsAt: Date
-    public var group: MetadataEventGroup
+    public var group: EpicleseCreateEventRequestGroup
 
-    public init(id: UUID? = nil, platformIdentifier: String, platform: String, title: String, seriesIdentifier: String?, startsAt: Date, endsAt: Date, group: MetadataEventGroup) {
+    public init(id: UUID? = nil, platformIdentifier: String, platform: String, title: String, seriesIdentifier: String?, startsAt: Date, endsAt: Date, group: EpicleseCreateEventRequestGroup) {
         self.id = id
         self.platformIdentifier = platformIdentifier
         self.platform = platform
@@ -44,7 +44,7 @@ public struct MetadataEvent: Codable, Hashable, Sendable {
         self.seriesIdentifier = try container.decodeIfPresent(String.self, forKey: .seriesIdentifier)
         self.startsAt = try container.decode(Date.self, forKey: .startsAt)
         self.endsAt = try container.decode(Date.self, forKey: .endsAt)
-        self.group = try container.decode(MetadataEventGroup.self, forKey: .group)
+        self.group = try container.decode(EpicleseCreateEventRequestGroup.self, forKey: .group)
     }
 
     public func encode(to encoder: any Encoder) throws {

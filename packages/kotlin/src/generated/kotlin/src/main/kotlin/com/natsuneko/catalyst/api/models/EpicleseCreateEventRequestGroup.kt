@@ -8,21 +8,13 @@ import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
-public data class MetadataEvent(
+public data class EpicleseCreateEventRequestGroup(
     @SerialName("id")
     public val id: String? = null,
     @SerialName("platformIdentifier")
     public val platformIdentifier: String,
     @SerialName("platform")
     public val platform: String,
-    @SerialName("title")
-    public val title: String,
-    @SerialName("seriesIdentifier")
-    public val seriesIdentifier: String?,
-    @SerialName("startsAt")
-    public val startsAt: String,
-    @SerialName("endsAt")
-    public val endsAt: String,
-    @SerialName("group")
-    public val group: MetadataEventGroup,
+    @SerialName("name")
+    public val name: String,
 )

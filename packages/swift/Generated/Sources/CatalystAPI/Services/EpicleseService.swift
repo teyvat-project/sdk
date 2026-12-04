@@ -201,14 +201,14 @@ public struct EpicleseService: Sendable {
     /// POST /epiclese/v1/authors
     ///
     /// データカタログに著者を登録します
-    public func postEpicleseV1Authors(body: MetadataAuthor? = nil, options: RequestOptions? = nil) async throws -> PostEpicleseV1AuthorsResponse200 {
+    public func postEpicleseV1Authors(body: EpicleseCreateAuthorRequest? = nil, options: RequestOptions? = nil) async throws -> PostEpicleseV1AuthorsResponse200 {
         try await postEpicleseV1AuthorsWithResponse(body: body, options: options).data
     }
 
     /// POST /epiclese/v1/authors
     ///
     /// データカタログに著者を登録します
-    public func postEpicleseV1AuthorsWithResponse(body: MetadataAuthor? = nil, options: RequestOptions? = nil) async throws -> ApiResult<PostEpicleseV1AuthorsResponse200> {
+    public func postEpicleseV1AuthorsWithResponse(body: EpicleseCreateAuthorRequest? = nil, options: RequestOptions? = nil) async throws -> ApiResult<PostEpicleseV1AuthorsResponse200> {
         var values = RequestValues()
         if let body {
             try values.json(body)
@@ -219,14 +219,14 @@ public struct EpicleseService: Sendable {
     /// POST /epiclese/v1/events
     ///
     /// データカタログにイベントを登録します
-    public func postEpicleseV1Events(body: MetadataEvent? = nil, options: RequestOptions? = nil) async throws -> PostEpicleseV1EventsResponse200 {
+    public func postEpicleseV1Events(body: EpicleseCreateEventRequest? = nil, options: RequestOptions? = nil) async throws -> PostEpicleseV1EventsResponse200 {
         try await postEpicleseV1EventsWithResponse(body: body, options: options).data
     }
 
     /// POST /epiclese/v1/events
     ///
     /// データカタログにイベントを登録します
-    public func postEpicleseV1EventsWithResponse(body: MetadataEvent? = nil, options: RequestOptions? = nil) async throws -> ApiResult<PostEpicleseV1EventsResponse200> {
+    public func postEpicleseV1EventsWithResponse(body: EpicleseCreateEventRequest? = nil, options: RequestOptions? = nil) async throws -> ApiResult<PostEpicleseV1EventsResponse200> {
         var values = RequestValues()
         if let body {
             try values.json(body)
@@ -306,6 +306,25 @@ public struct EpicleseService: Sendable {
             try values.json(body)
         }
         return try await core.send(Self.postEpicleseV1WorldsSpec, values, decoder: .json(PostEpicleseV1WorldsResponse200.self), errors: Self.postEpicleseV1WorldsErrors, options: options)
+    }
+
+    /// POST /epiclese/v1/worlds/{id}/edit-requests
+    ///
+    /// ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+    public func postEpicleseV1WorldsByIdEditRequests(id: String, body: EpicleseCreateWorldEditRequest? = nil, options: RequestOptions? = nil) async throws -> PostEpicleseV1WorldsByIdEditRequestsResponse200 {
+        try await postEpicleseV1WorldsByIdEditRequestsWithResponse(id: id, body: body, options: options).data
+    }
+
+    /// POST /epiclese/v1/worlds/{id}/edit-requests
+    ///
+    /// ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+    public func postEpicleseV1WorldsByIdEditRequestsWithResponse(id: String, body: EpicleseCreateWorldEditRequest? = nil, options: RequestOptions? = nil) async throws -> ApiResult<PostEpicleseV1WorldsByIdEditRequestsResponse200> {
+        var values = RequestValues()
+        try values.path("id", id)
+        if let body {
+            try values.json(body)
+        }
+        return try await core.send(Self.postEpicleseV1WorldsByIdEditRequestsSpec, values, decoder: .json(PostEpicleseV1WorldsByIdEditRequestsResponse200.self), errors: Self.postEpicleseV1WorldsByIdEditRequestsErrors, options: options)
     }
 }
 
@@ -626,4 +645,27 @@ extension EpicleseService {
 
     static let postEpicleseV1WorldsErrors = ErrorDecoders()
         .json("400", ErrorResponse.self)
+
+    static let postEpicleseV1WorldsByIdEditRequestsSpec = OperationSpec(
+        operationName: "postEpicleseV1WorldsByIdEditRequests",
+        method: .post,
+        path: "/epiclese/v1/worlds/{id}/edit-requests",
+        tags: ["epiclese"],
+        security: [
+            SecurityRequirement([SecurityScheme("bearerAuth")]),
+        ],
+        params: [
+            ParamSpec("id", .path, .simple, explode: false),
+        ],
+        body: .json,
+        bodyMediaType: "application/json",
+        responses: ["200": .json, "400": .json, "401": .json, "403": .json, "404": .json, "409": .json]
+    )
+
+    static let postEpicleseV1WorldsByIdEditRequestsErrors = ErrorDecoders()
+        .json("400", ErrorResponse.self)
+        .json("401", ErrorResponse.self)
+        .json("403", ErrorResponse.self)
+        .json("404", ErrorResponse.self)
+        .json("409", ErrorResponse.self)
 }

@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, OperationSpec } from './core/index.js';
-import type { AccessTokenResponse, ActivitypubSettingsResponse, AddCatalystGallerySource, Album, AlbumBookResponse, AlbumMemberResponse, AlbumOrSmartAlbumResponse, AlbumResponse, AnnouncementResponse, BulkFollow, BulkStatusReactions, CatalystContentSettings, CatalystNewcomerStatusResponse, CatalystPrivacySettings, CatalystUserAcquisition, ContentSettingsResponse, ContestExclusion, ContestParticipantMessage, ContestParticipantMessageResponse, ContestResponse, ContestStatsResponse, CreateAlbumBook, CreateCatalystGallery, CreateCatalystGalleryDomain, CreateCatalystGallerySection, CreateCatalystGallerySectionItem, CreateCatalystReport, CreateCatalystWatchUser, CreateMetadata, CustomReactionListResponse, CustomReactionResponse, EditScheduledStatus, EditStatus, EpicleseAuthorResponse, EpicleseAuthorsResponse, EpicleseCreateWorldRequest, EpicleseDenormalizedMetadataResponse, EpicleseEventResponse, EpicleseGroupResponse, EpicleseItemResponse, EpicleseItemsResponse, EpiclesePlatformResponse, EpicleseStatusMetadataResponse, EpicleseStatusesByItemResponse, EpicleseWorldResponse, EpicleseWorldsResponse, ErrorResponse, Fleet, FleetPreviewResponse, FleetReactionResponse, FleetReactionSymbolResponse, FleetResponse, FleetRingResponse, FleetViewerResponse, FollowSuggestionUserResponse, FollowingOrFollowersListResponse, GalleryDocumentResponse, GalleryPublicDocumentResponse, GalleryResponse, ImportDenormalizedMetadata, InsertOrRemoveStatusAlbum, InviteAlbumMember, LuckyV12Response, MediaUploadRequest, MediaUploadResponse, MetadataAuthor, MetadataEvent, MetadataGroup, NotificationResponse, OauthErrorResponse, OriginalReactionResponse, PointBalanceResponse, PointLedgerResponse, PointRedemptionResponse, PointRewardResponse, PrivacySettingsResponse, ProfileTagResponse, ProfileTagSuggestionResponse, ProfileTagUsersResponse, RemoteFollowersListResponse, ReorderCatalystGallerySectionItems, ReorderCatalystGallerySections, RespondAlbumInvitation, RestoreCredentialAuthenticationOptionsRequest, RestoreCredentialCreationOptionsResponse, RestoreCredentialErrorResponse, RestoreCredentialRegistration, RestoreCredentialRequestOptionsResponse, RestoreCredentialResponse, RichTrendingItemResponse, ScheduleStatus, ScheduledStatusResponse, SmartAlbum, SmartAlbumResponse, Status, StatusReactionResponse, StatusV10Response, StatusV11Response, StatusV12Response, UnlockStatus, UpdateCatalystGallery, UpdateCatalystGalleryRevision, UpdateCatalystGallerySection, UpdateCatalystGallerySectionItem, UpdateCatalystWatchUser, UpdateProfileTags, UpsertCatalystGallerySectionItemOverride, User, UserRelationshipsCountResponse, UserRelationshipsResponse, UserResponse, UserWatchSubscriptionResponse, WeeklyThemeResponse, WeeklyThemeSponsorshipRequest, WeeklyThemeSponsorshipResponse, WeeklyThemeSubscription, WeeklyThemeSubscriptionResponse } from './types.gen.js';
+import type { AccessTokenResponse, ActivitypubSettingsResponse, AddCatalystGallerySource, Album, AlbumBookResponse, AlbumMemberResponse, AlbumOrSmartAlbumResponse, AlbumResponse, AnnouncementResponse, BulkFollow, BulkStatusReactions, CatalystContentSettings, CatalystNewcomerStatusResponse, CatalystPrivacySettings, CatalystUserAcquisition, ContentSettingsResponse, ContestExclusion, ContestParticipantMessage, ContestParticipantMessageResponse, ContestResponse, ContestStatsResponse, CreateAlbumBook, CreateCatalystGallery, CreateCatalystGalleryDomain, CreateCatalystGallerySection, CreateCatalystGallerySectionItem, CreateCatalystReport, CreateCatalystWatchUser, CreateMetadata, CustomReactionListResponse, CustomReactionResponse, EditScheduledStatus, EditStatus, EpicleseAuthorResponse, EpicleseAuthorsResponse, EpicleseCreateAuthorRequest, EpicleseCreateEventRequest, EpicleseCreateWorldEditRequest, EpicleseCreateWorldRequest, EpicleseDenormalizedMetadataResponse, EpicleseEventResponse, EpicleseGroupResponse, EpicleseItemResponse, EpicleseItemsResponse, EpiclesePlatformResponse, EpicleseStatusMetadataResponse, EpicleseStatusesByItemResponse, EpicleseWorldResponse, EpicleseWorldsResponse, ErrorResponse, Fleet, FleetPreviewResponse, FleetReactionResponse, FleetReactionSymbolResponse, FleetResponse, FleetRingResponse, FleetViewerResponse, FollowSuggestionUserResponse, FollowingOrFollowersListResponse, GalleryDocumentResponse, GalleryPublicDocumentResponse, GalleryResponse, ImportDenormalizedMetadata, InsertOrRemoveStatusAlbum, InviteAlbumMember, LuckyV12Response, MediaUploadRequest, MediaUploadResponse, MetadataGroup, NotificationResponse, OauthErrorResponse, OriginalReactionResponse, PointBalanceResponse, PointLedgerResponse, PointRedemptionResponse, PointRewardResponse, PrivacySettingsResponse, ProfileTagResponse, ProfileTagSuggestionResponse, ProfileTagUsersResponse, RemoteFollowersListResponse, ReorderCatalystGallerySectionItems, ReorderCatalystGallerySections, RespondAlbumInvitation, RestoreCredentialAuthenticationOptionsRequest, RestoreCredentialCreationOptionsResponse, RestoreCredentialErrorResponse, RestoreCredentialRegistration, RestoreCredentialRequestOptionsResponse, RestoreCredentialResponse, RichTrendingItemResponse, ScheduleStatus, ScheduledStatusResponse, SmartAlbum, SmartAlbumResponse, Status, StatusReactionResponse, StatusV10Response, StatusV11Response, StatusV12Response, UnlockStatus, UpdateCatalystGallery, UpdateCatalystGalleryRevision, UpdateCatalystGallerySection, UpdateCatalystGallerySectionItem, UpdateCatalystWatchUser, UpdateProfileTags, UpsertCatalystGallerySectionItemOverride, User, UserRelationshipsCountResponse, UserRelationshipsResponse, UserResponse, UserWatchSubscriptionResponse, WeeklyThemeResponse, WeeklyThemeSponsorshipRequest, WeeklyThemeSponsorshipResponse, WeeklyThemeSubscription, WeeklyThemeSubscriptionResponse } from './types.gen.js';
 
 export type Options<TData, ThrowOnError extends boolean = boolean> = TData & {
   client?: Client<any>;
@@ -5004,6 +5004,93 @@ const getCatalystV1WorldsByIdSpec: OperationSpec = {
 export const getCatalystV1WorldsById = <ThrowOnError extends boolean = false>(options: Options<GetCatalystV1WorldsByIdData, ThrowOnError>) =>
   (options.client ?? client).request<GetCatalystV1WorldsByIdResponse, GetCatalystV1WorldsByIdError, ThrowOnError>(getCatalystV1WorldsByIdSpec, options);
 
+export type GetCatalystV1WrappedByYearData = {
+  path: {
+    year: string;
+  };
+};
+
+export type GetCatalystV1WrappedByYearResponses = {
+  200: {
+    wrapped: {
+      year: number;
+      since: string;
+      until: string;
+      user: UserResponse;
+      posts: number;
+      photos: number;
+      activeDays: number;
+      months: number[];
+      bestMonth: {
+        month: number;
+        count: number;
+      } | null;
+      weekdays: number[];
+      bestWeekday: {
+        weekday: number;
+        count: number;
+      } | null;
+      days: number[];
+      longestStreak: {
+        days: number;
+        since: string;
+        until: string;
+      } | null;
+      reactions: {
+        total: number;
+        top: {
+          symbol: string | null;
+          url: string | null;
+          count: number;
+        }[];
+      };
+      likes: number;
+      newFollowers: number;
+      worlds: {
+        id: string;
+        name: string;
+        count: number;
+      }[];
+      topPhotos: {
+        statusId: string;
+        url: string;
+        blurhash: string | null;
+        width: number | null;
+        height: number | null;
+      }[];
+    };
+  };
+};
+
+export type GetCatalystV1WrappedByYearResponse = GetCatalystV1WrappedByYearResponses[keyof GetCatalystV1WrappedByYearResponses];
+
+export type GetCatalystV1WrappedByYearErrors = {
+  401: ErrorResponse;
+  404: ErrorResponse;
+};
+
+export type GetCatalystV1WrappedByYearError = GetCatalystV1WrappedByYearErrors[keyof GetCatalystV1WrappedByYearErrors];
+
+const getCatalystV1WrappedByYearSpec: OperationSpec = {
+  operationName: 'getCatalystV1WrappedByYear',
+  method: 'GET',
+  path: '/catalyst/v1/wrapped/{year}',
+  tags: ['catalyst'],
+  security: [[{ scheme: 'bearerAuth', scopes: ['catalyst:statuses:read'] }]],
+  params: [
+    { name: 'year', in: 'path', style: 'simple', explode: false },
+  ],
+  responses: { '200': 'json', '401': 'json', '404': 'json' },
+};
+
+/**
+ * GET /catalyst/v1/wrapped/{year}
+ *
+ * ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+ */
+export const getCatalystV1WrappedByYear = <ThrowOnError extends boolean = false>(options: Options<GetCatalystV1WrappedByYearData, ThrowOnError>) =>
+  (options.client ?? client).request<GetCatalystV1WrappedByYearResponse, GetCatalystV1WrappedByYearError, ThrowOnError>(getCatalystV1WrappedByYearSpec, options);
+
 export type GetEgeriaV1MeData = {};
 
 export type GetEgeriaV1MeResponses = {
@@ -8368,7 +8455,7 @@ export const postEgeriaV1RestoreCredentialsRegistrationOptions = <ThrowOnError e
   (options.client ?? client).request<PostEgeriaV1RestoreCredentialsRegistrationOptionsResponse, PostEgeriaV1RestoreCredentialsRegistrationOptionsError, ThrowOnError>(postEgeriaV1RestoreCredentialsRegistrationOptionsSpec, options);
 
 export type PostEpicleseV1AuthorsData = {
-  body?: MetadataAuthor;
+  body?: EpicleseCreateAuthorRequest;
 };
 
 export type PostEpicleseV1AuthorsResponses = {
@@ -8405,7 +8492,7 @@ export const postEpicleseV1Authors = <ThrowOnError extends boolean = false>(opti
   (options.client ?? client).request<PostEpicleseV1AuthorsResponse, PostEpicleseV1AuthorsError, ThrowOnError>(postEpicleseV1AuthorsSpec, options);
 
 export type PostEpicleseV1EventsData = {
-  body?: MetadataEvent;
+  body?: EpicleseCreateEventRequest;
 };
 
 export type PostEpicleseV1EventsResponses = {
@@ -8599,6 +8686,55 @@ const postEpicleseV1WorldsSpec: OperationSpec = {
  */
 export const postEpicleseV1Worlds = <ThrowOnError extends boolean = false>(options: Options<PostEpicleseV1WorldsData, ThrowOnError> = {}) =>
   (options.client ?? client).request<PostEpicleseV1WorldsResponse, PostEpicleseV1WorldsError, ThrowOnError>(postEpicleseV1WorldsSpec, options);
+
+export type PostEpicleseV1WorldsByIdEditRequestsData = {
+  path: {
+    id: string;
+  };
+  body?: EpicleseCreateWorldEditRequest;
+};
+
+export type PostEpicleseV1WorldsByIdEditRequestsResponses = {
+  200: {
+    request: {
+      id: string;
+      state: 'pending' | 'approved' | 'rejected';
+    };
+  };
+};
+
+export type PostEpicleseV1WorldsByIdEditRequestsResponse = PostEpicleseV1WorldsByIdEditRequestsResponses[keyof PostEpicleseV1WorldsByIdEditRequestsResponses];
+
+export type PostEpicleseV1WorldsByIdEditRequestsErrors = {
+  400: ErrorResponse;
+  401: ErrorResponse;
+  403: ErrorResponse;
+  404: ErrorResponse;
+  409: ErrorResponse;
+};
+
+export type PostEpicleseV1WorldsByIdEditRequestsError = PostEpicleseV1WorldsByIdEditRequestsErrors[keyof PostEpicleseV1WorldsByIdEditRequestsErrors];
+
+const postEpicleseV1WorldsByIdEditRequestsSpec: OperationSpec = {
+  operationName: 'postEpicleseV1WorldsByIdEditRequests',
+  method: 'POST',
+  path: '/epiclese/v1/worlds/{id}/edit-requests',
+  tags: ['epiclese'],
+  security: [[{ scheme: 'bearerAuth', scopes: [] }]],
+  params: [
+    { name: 'id', in: 'path', style: 'simple', explode: false },
+  ],
+  body: { kind: 'json', mediaType: 'application/json' },
+  responses: { '200': 'json', '400': 'json', '401': 'json', '403': 'json', '404': 'json', '409': 'json' },
+};
+
+/**
+ * POST /epiclese/v1/worlds/{id}/edit-requests
+ *
+ * ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+ */
+export const postEpicleseV1WorldsByIdEditRequests = <ThrowOnError extends boolean = false>(options: Options<PostEpicleseV1WorldsByIdEditRequestsData, ThrowOnError>) =>
+  (options.client ?? client).request<PostEpicleseV1WorldsByIdEditRequestsResponse, PostEpicleseV1WorldsByIdEditRequestsError, ThrowOnError>(postEpicleseV1WorldsByIdEditRequestsSpec, options);
 
 export type PostGiftiaV1PointsRewardsByIdRedeemData = {
   path: {

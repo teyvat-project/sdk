@@ -4191,6 +4191,41 @@ public sealed partial class CatalystService
         .Json("404", ApiJsonContext.Default.ErrorResponse);
 
     /// <summary>
+    /// GET /catalyst/v1/wrapped/{year}
+    ///
+    /// ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<GetCatalystV1WrappedByYearResponse200> GetCatalystV1WrappedByYearAsync(string year, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+        => (await GetCatalystV1WrappedByYearWithResponseAsync(year, requestOptions, cancellationToken).ConfigureAwait(false)).Data;
+
+    /// <summary>
+    /// GET /catalyst/v1/wrapped/{year}
+    ///
+    /// ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+    /// </summary>
+    public global::System.Threading.Tasks.Task<ApiResult<GetCatalystV1WrappedByYearResponse200>> GetCatalystV1WrappedByYearWithResponseAsync(string year, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var values = new RequestValues()
+            .Path("year", year, ApiJsonContext.Default.String);
+        return _core.SendAsync(GetCatalystV1WrappedByYearSpec, values, ResponseDecoder.Json(ApiJsonContext.Default.GetCatalystV1WrappedByYearResponse200), GetCatalystV1WrappedByYearErrors, requestOptions, cancellationToken);
+    }
+
+    private static readonly OperationSpec GetCatalystV1WrappedByYearSpec = new(
+        "getCatalystV1WrappedByYear",
+        global::System.Net.Http.HttpMethod.Get,
+        "/catalyst/v1/wrapped/{year}",
+        ["catalyst"],
+        [new SecurityRequirement([new SecurityScheme("bearerAuth", ["catalyst:statuses:read"])])],
+        [new ParamSpec("year", ParamLocation.Path, ParamStyle.Simple, false)],
+        null,
+        null,
+        new global::System.Collections.Generic.Dictionary<string, ResponseKind> { ["200"] = ResponseKind.Json, ["401"] = ResponseKind.Json, ["404"] = ResponseKind.Json });
+
+    private static readonly ErrorDecoders GetCatalystV1WrappedByYearErrors = new ErrorDecoders()
+        .Json("401", ApiJsonContext.Default.ErrorResponse)
+        .Json("404", ApiJsonContext.Default.ErrorResponse);
+
+    /// <summary>
     /// PATCH /catalyst/v1/album/by/id/{id}
     ///
     /// アルバム情報を更新する

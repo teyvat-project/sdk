@@ -5,7 +5,7 @@
 
 namespace CatalystSharp.Api;
 
-public sealed partial class MetadataEvent
+public sealed partial class EpicleseCreateEventRequest
 {
     [global::System.Text.Json.Serialization.JsonPropertyName("id")]
     [global::System.Text.Json.Serialization.JsonIgnore(Condition = global::System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
@@ -30,5 +30,5 @@ public sealed partial class MetadataEvent
     public required global::System.DateTimeOffset EndsAt { get; set; }
 
     [global::System.Text.Json.Serialization.JsonPropertyName("group")]
-    public required MetadataEventGroup Group { get; set; }
+    public required EpicleseCreateEventRequestGroup Group { get; set; }
 }

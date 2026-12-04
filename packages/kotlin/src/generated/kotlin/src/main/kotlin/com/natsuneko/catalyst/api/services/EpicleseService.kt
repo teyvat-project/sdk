@@ -252,7 +252,7 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
      *
      * データカタログに著者を登録します
      */
-    public suspend fun postEpicleseV1Authors(body: MetadataAuthor? = null, requestOptions: RequestOptions? = null): PostEpicleseV1AuthorsResponse200 =
+    public suspend fun postEpicleseV1Authors(body: EpicleseCreateAuthorRequest? = null, requestOptions: RequestOptions? = null): PostEpicleseV1AuthorsResponse200 =
         postEpicleseV1AuthorsWithResponse(body, requestOptions).data
 
     /**
@@ -260,9 +260,9 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
      *
      * データカタログに著者を登録します
      */
-    public suspend fun postEpicleseV1AuthorsWithResponse(body: MetadataAuthor? = null, requestOptions: RequestOptions? = null): ApiResult<PostEpicleseV1AuthorsResponse200> {
+    public suspend fun postEpicleseV1AuthorsWithResponse(body: EpicleseCreateAuthorRequest? = null, requestOptions: RequestOptions? = null): ApiResult<PostEpicleseV1AuthorsResponse200> {
         val values = RequestValues()
-        if (body != null) values.jsonBody(body, MetadataAuthor.serializer())
+        if (body != null) values.jsonBody(body, EpicleseCreateAuthorRequest.serializer())
         return core.send(POST_EPICLESE_V1_AUTHORS, values, ResponseDecoder.json(PostEpicleseV1AuthorsResponse200.serializer()), POST_EPICLESE_V1_AUTHORS_ERRORS, requestOptions)
     }
 
@@ -271,7 +271,7 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
      *
      * データカタログにイベントを登録します
      */
-    public suspend fun postEpicleseV1Events(body: MetadataEvent? = null, requestOptions: RequestOptions? = null): PostEpicleseV1EventsResponse200 =
+    public suspend fun postEpicleseV1Events(body: EpicleseCreateEventRequest? = null, requestOptions: RequestOptions? = null): PostEpicleseV1EventsResponse200 =
         postEpicleseV1EventsWithResponse(body, requestOptions).data
 
     /**
@@ -279,9 +279,9 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
      *
      * データカタログにイベントを登録します
      */
-    public suspend fun postEpicleseV1EventsWithResponse(body: MetadataEvent? = null, requestOptions: RequestOptions? = null): ApiResult<PostEpicleseV1EventsResponse200> {
+    public suspend fun postEpicleseV1EventsWithResponse(body: EpicleseCreateEventRequest? = null, requestOptions: RequestOptions? = null): ApiResult<PostEpicleseV1EventsResponse200> {
         val values = RequestValues()
-        if (body != null) values.jsonBody(body, MetadataEvent.serializer())
+        if (body != null) values.jsonBody(body, EpicleseCreateEventRequest.serializer())
         return core.send(POST_EPICLESE_V1_EVENTS, values, ResponseDecoder.json(PostEpicleseV1EventsResponse200.serializer()), POST_EPICLESE_V1_EVENTS_ERRORS, requestOptions)
     }
 
@@ -361,6 +361,26 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
         val values = RequestValues()
         if (body != null) values.jsonBody(body, EpicleseCreateWorldRequest.serializer())
         return core.send(POST_EPICLESE_V1_WORLDS, values, ResponseDecoder.json(PostEpicleseV1WorldsResponse200.serializer()), POST_EPICLESE_V1_WORLDS_ERRORS, requestOptions)
+    }
+
+    /**
+     * POST /epiclese/v1/worlds/{id}/edit-requests
+     *
+     * ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+     */
+    public suspend fun postEpicleseV1WorldsByIdEditRequests(id: String, body: EpicleseCreateWorldEditRequest? = null, requestOptions: RequestOptions? = null): PostEpicleseV1WorldsByIdEditRequestsResponse200 =
+        postEpicleseV1WorldsByIdEditRequestsWithResponse(id, body, requestOptions).data
+
+    /**
+     * POST /epiclese/v1/worlds/{id}/edit-requests
+     *
+     * ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+     */
+    public suspend fun postEpicleseV1WorldsByIdEditRequestsWithResponse(id: String, body: EpicleseCreateWorldEditRequest? = null, requestOptions: RequestOptions? = null): ApiResult<PostEpicleseV1WorldsByIdEditRequestsResponse200> {
+        val values = RequestValues()
+            .path("id", id, String.serializer())
+        if (body != null) values.jsonBody(body, EpicleseCreateWorldEditRequest.serializer())
+        return core.send(POST_EPICLESE_V1_WORLDS_BY_ID_EDIT_REQUESTS, values, ResponseDecoder.json(PostEpicleseV1WorldsByIdEditRequestsResponse200.serializer()), POST_EPICLESE_V1_WORLDS_BY_ID_EDIT_REQUESTS_ERRORS, requestOptions)
     }
 
     private companion object {
@@ -610,5 +630,23 @@ public class EpicleseService internal constructor(private val core: ApiClientCor
 
         val POST_EPICLESE_V1_WORLDS_ERRORS: ErrorDecoders = ErrorDecoders()
             .json("400", ErrorResponse.serializer())
+
+        val POST_EPICLESE_V1_WORLDS_BY_ID_EDIT_REQUESTS: OperationSpec = OperationSpec(
+            "postEpicleseV1WorldsByIdEditRequests",
+            HttpMethod.Post,
+            "/epiclese/v1/worlds/{id}/edit-requests",
+            listOf("epiclese"),
+            listOf(SecurityRequirement(listOf(SecurityScheme("bearerAuth", emptyList())))),
+            listOf(ParamSpec("id", ParamLocation.Path, ParamStyle.Simple, false)),
+            BodyKind.Json, "application/json",
+            mapOf("200" to ResponseKind.Json, "400" to ResponseKind.Json, "401" to ResponseKind.Json, "403" to ResponseKind.Json, "404" to ResponseKind.Json, "409" to ResponseKind.Json),
+        )
+
+        val POST_EPICLESE_V1_WORLDS_BY_ID_EDIT_REQUESTS_ERRORS: ErrorDecoders = ErrorDecoders()
+            .json("400", ErrorResponse.serializer())
+            .json("401", ErrorResponse.serializer())
+            .json("403", ErrorResponse.serializer())
+            .json("404", ErrorResponse.serializer())
+            .json("409", ErrorResponse.serializer())
     }
 }

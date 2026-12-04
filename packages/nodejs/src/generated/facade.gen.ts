@@ -122,6 +122,7 @@ import {
   getCatalystV1WeeklyThemesSponsorships,
   getCatalystV1WeeklyThemesSubscription,
   getCatalystV1WorldsById,
+  getCatalystV1WrappedByYear,
   getEgeriaV1Me,
   getEgeriaV1Search,
   getEgeriaV1UserByIdById,
@@ -207,6 +208,7 @@ import {
   postEpicleseV1MediaByMediaIdDenormalizedMetadata,
   postEpicleseV1TagByStatusById,
   postEpicleseV1Worlds,
+  postEpicleseV1WorldsByIdEditRequests,
   postGiftiaV1PointsRewardsByIdRedeem,
   postMediaV2Upload,
   postSteambirdV1NotificationsAll,
@@ -340,6 +342,7 @@ import type {
   GetCatalystV1WeeklyThemesSponsorshipsData,
   GetCatalystV1WeeklyThemesSubscriptionData,
   GetCatalystV1WorldsByIdData,
+  GetCatalystV1WrappedByYearData,
   GetEgeriaV1MeData,
   GetEgeriaV1SearchData,
   GetEgeriaV1UserByIdByIdData,
@@ -424,6 +427,7 @@ import type {
   PostEpicleseV1GroupsData,
   PostEpicleseV1MediaByMediaIdDenormalizedMetadataData,
   PostEpicleseV1TagByStatusByIdData,
+  PostEpicleseV1WorldsByIdEditRequestsData,
   PostEpicleseV1WorldsData,
   PostGiftiaV1PointsRewardsByIdRedeemData,
   PostMediaV2UploadData,
@@ -1953,6 +1957,17 @@ export function createFacade(client: Client<ApiAuth>) {
               getCatalystV1WorldsById<ThrowOnError>({ ...options, client }),
           },
         },
+        wrapped: {
+          year: {
+            /**
+             * GET /catalyst/v1/wrapped/{year}
+             *
+             * ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+             */
+            get: <ThrowOnError extends boolean = false>(options: Omit<Options<GetCatalystV1WrappedByYearData, ThrowOnError>, 'client'>) =>
+              getCatalystV1WrappedByYear<ThrowOnError>({ ...options, client }),
+          },
+        },
       },
       v11: {
         onThisDay: {
@@ -2318,6 +2333,15 @@ export function createFacade(client: Client<ApiAuth>) {
              */
             get: <ThrowOnError extends boolean = false>(options: Omit<Options<GetEpicleseV1WorldsByIdData, ThrowOnError>, 'client'>) =>
               getEpicleseV1WorldsById<ThrowOnError>({ ...options, client }),
+            editRequests: {
+              /**
+               * POST /epiclese/v1/worlds/{id}/edit-requests
+               *
+               * ワールド名の修正をリクエストします。管理者が確定したときに反映されます
+               */
+              create: <ThrowOnError extends boolean = false>(options: Omit<Options<PostEpicleseV1WorldsByIdEditRequestsData, ThrowOnError>, 'client'>) =>
+                postEpicleseV1WorldsByIdEditRequests<ThrowOnError>({ ...options, client }),
+            },
           },
           resolve: {
             /**

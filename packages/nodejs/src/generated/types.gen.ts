@@ -707,6 +707,33 @@ export type EpicleseAuthorsResponse = {
   };
 };
 
+export type EpicleseCreateAuthorRequest = {
+  id?: string;
+  platformIdentifier: string;
+  platform?: string;
+  name: string;
+};
+
+export type EpicleseCreateEventRequest = {
+  id?: string;
+  platformIdentifier: string;
+  platform: string;
+  title: string;
+  seriesIdentifier: string | null;
+  startsAt: string;
+  endsAt: string;
+  group: {
+    id?: string;
+    platformIdentifier: string;
+    platform: string;
+    name: string;
+  };
+};
+
+export type EpicleseCreateWorldEditRequest = {
+  name: string;
+};
+
 export type EpicleseCreateWorldRequest = {
   id?: string;
   platformIdentifier: string;
@@ -1923,29 +1950,6 @@ export type MediaUploadRequest = {
 export type MediaUploadResponse = {
   url: string;
   signedUrl: string;
-};
-
-export type MetadataAuthor = {
-  id?: string;
-  platformIdentifier: string;
-  platform?: string;
-  name: string;
-};
-
-export type MetadataEvent = {
-  id?: string;
-  platformIdentifier: string;
-  platform: string;
-  title: string;
-  seriesIdentifier: string | null;
-  startsAt: string;
-  endsAt: string;
-  group: {
-    id?: string;
-    platformIdentifier: string;
-    platform: string;
-    name: string;
-  };
 };
 
 export type MetadataGroup = {

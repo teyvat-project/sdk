@@ -2328,6 +2328,25 @@ public class CatalystService internal constructor(private val core: ApiClientCor
     }
 
     /**
+     * GET /catalyst/v1/wrapped/{year}
+     *
+     * ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+     */
+    public suspend fun getCatalystV1WrappedByYear(year: String, requestOptions: RequestOptions? = null): GetCatalystV1WrappedByYearResponse200 =
+        getCatalystV1WrappedByYearWithResponse(year, requestOptions).data
+
+    /**
+     * GET /catalyst/v1/wrapped/{year}
+     *
+     * ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます
+     */
+    public suspend fun getCatalystV1WrappedByYearWithResponse(year: String, requestOptions: RequestOptions? = null): ApiResult<GetCatalystV1WrappedByYearResponse200> {
+        val values = RequestValues()
+            .path("year", year, String.serializer())
+        return core.send(GET_CATALYST_V1_WRAPPED_BY_YEAR, values, ResponseDecoder.json(GetCatalystV1WrappedByYearResponse200.serializer()), GET_CATALYST_V1_WRAPPED_BY_YEAR_ERRORS, requestOptions)
+    }
+
+    /**
      * PATCH /catalyst/v1/album/by/id/{id}
      *
      * アルバム情報を更新する
@@ -5386,6 +5405,22 @@ public class CatalystService internal constructor(private val core: ApiClientCor
         )
 
         val GET_CATALYST_V1_WORLDS_BY_ID_ERRORS: ErrorDecoders = ErrorDecoders()
+            .json("404", ErrorResponse.serializer())
+
+        val GET_CATALYST_V1_WRAPPED_BY_YEAR: OperationSpec = OperationSpec(
+            "getCatalystV1WrappedByYear",
+            HttpMethod.Get,
+            "/catalyst/v1/wrapped/{year}",
+            listOf("catalyst"),
+            listOf(SecurityRequirement(listOf(SecurityScheme("bearerAuth", listOf("catalyst:statuses:read"))))),
+            listOf(ParamSpec("year", ParamLocation.Path, ParamStyle.Simple, false)),
+            null,
+            null,
+            mapOf("200" to ResponseKind.Json, "401" to ResponseKind.Json, "404" to ResponseKind.Json),
+        )
+
+        val GET_CATALYST_V1_WRAPPED_BY_YEAR_ERRORS: ErrorDecoders = ErrorDecoders()
+            .json("401", ErrorResponse.serializer())
             .json("404", ErrorResponse.serializer())
 
         val PATCH_CATALYST_V1_ALBUM_BY_ID_BY_ID: OperationSpec = OperationSpec(

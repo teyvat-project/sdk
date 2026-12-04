@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Natsuneko Laboratory API",
-    "version": "2026.11.28"
+    "version": "2026.12.03"
   },
   "servers": [
     {
@@ -11036,7 +11036,7 @@
           "page"
         ]
       },
-      "MetadataAuthor": {
+      "EpicleseCreateAuthorRequest": {
         "type": "object",
         "properties": {
           "id": {
@@ -11053,6 +11053,7 @@
           },
           "name": {
             "type": "string",
+            "minLength": 1,
             "maxLength": 128
           }
         },
@@ -11061,7 +11062,7 @@
           "name"
         ]
       },
-      "MetadataEvent": {
+      "EpicleseCreateEventRequest": {
         "type": "object",
         "properties": {
           "id": {
@@ -11078,6 +11079,7 @@
           },
           "title": {
             "type": "string",
+            "minLength": 1,
             "maxLength": 256
           },
           "seriesIdentifier": {
@@ -12971,6 +12973,19 @@
           ]
         },
         "maxItems": 10
+      },
+      "EpicleseCreateWorldEditRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 191
+          }
+        },
+        "required": [
+          "name"
+        ]
       },
       "EpicleseWorldsResponse": {
         "type": "object",
@@ -28120,6 +28135,300 @@
         }
       }
     },
+    "/catalyst/v1/wrapped/{year}": {
+      "get": {
+        "summary": "GET /catalyst/v1/wrapped/{year}",
+        "description": "ログイン中のユーザーの 1 年間のまとめ (1 月〜11 月、Asia/Tokyo) を取得します。公開と静かな公開の投稿だけを数えます",
+        "tags": [
+          "catalyst"
+        ],
+        "security": [
+          {
+            "bearerAuth": [
+              "catalyst:statuses:read"
+            ]
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "year",
+            "in": "path"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "wrapped": {
+                      "type": "object",
+                      "properties": {
+                        "year": {
+                          "type": "number"
+                        },
+                        "since": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "until": {
+                          "type": "string",
+                          "format": "date-time"
+                        },
+                        "user": {
+                          "$ref": "#/components/schemas/UserResponse"
+                        },
+                        "posts": {
+                          "type": "number"
+                        },
+                        "photos": {
+                          "type": "number"
+                        },
+                        "activeDays": {
+                          "type": "number"
+                        },
+                        "months": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "bestMonth": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "month": {
+                              "type": "number"
+                            },
+                            "count": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "month",
+                            "count"
+                          ]
+                        },
+                        "weekdays": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "bestWeekday": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "weekday": {
+                              "type": "number"
+                            },
+                            "count": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "weekday",
+                            "count"
+                          ]
+                        },
+                        "days": {
+                          "type": "array",
+                          "items": {
+                            "type": "number"
+                          }
+                        },
+                        "longestStreak": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "properties": {
+                            "days": {
+                              "type": "number"
+                            },
+                            "since": {
+                              "type": "string"
+                            },
+                            "until": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "days",
+                            "since",
+                            "until"
+                          ]
+                        },
+                        "reactions": {
+                          "type": "object",
+                          "properties": {
+                            "total": {
+                              "type": "number"
+                            },
+                            "top": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "symbol": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ]
+                                  },
+                                  "count": {
+                                    "type": "number"
+                                  }
+                                },
+                                "required": [
+                                  "symbol",
+                                  "url",
+                                  "count"
+                                ]
+                              }
+                            }
+                          },
+                          "required": [
+                            "total",
+                            "top"
+                          ]
+                        },
+                        "likes": {
+                          "type": "number"
+                        },
+                        "newFollowers": {
+                          "type": "number"
+                        },
+                        "worlds": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "count": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "count"
+                            ]
+                          }
+                        },
+                        "topPhotos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "statusId": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "blurhash": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ]
+                              },
+                              "width": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "height": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "statusId",
+                              "url",
+                              "blurhash",
+                              "width",
+                              "height"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "year",
+                        "since",
+                        "until",
+                        "user",
+                        "posts",
+                        "photos",
+                        "activeDays",
+                        "months",
+                        "bestMonth",
+                        "weekdays",
+                        "bestWeekday",
+                        "days",
+                        "longestStreak",
+                        "reactions",
+                        "likes",
+                        "newFollowers",
+                        "worlds",
+                        "topPhotos"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "wrapped"
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/egeria/v1/me": {
       "get": {
         "summary": "GET /egeria/v1/me",
@@ -29008,7 +29317,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MetadataAuthor"
+                "$ref": "#/components/schemas/EpicleseCreateAuthorRequest"
               }
             }
           }
@@ -29062,7 +29371,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MetadataEvent"
+                "$ref": "#/components/schemas/EpicleseCreateEventRequest"
               }
             }
           }
@@ -29613,6 +29922,126 @@
           },
           "403": {
             "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/epiclese/v1/worlds/{id}/edit-requests": {
+      "post": {
+        "summary": "POST /epiclese/v1/worlds/{id}/edit-requests",
+        "description": "ワールド名の修正をリクエストします。管理者が確定したときに反映されます",
+        "tags": [
+          "epiclese"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "schema": {
+              "type": "string"
+            },
+            "required": true,
+            "name": "id",
+            "in": "path"
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EpicleseCreateWorldEditRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string"
+                        },
+                        "state": {
+                          "type": "string",
+                          "enum": [
+                            "pending",
+                            "approved",
+                            "rejected"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "state"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "request"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
             "content": {
               "application/json": {
                 "schema": {
