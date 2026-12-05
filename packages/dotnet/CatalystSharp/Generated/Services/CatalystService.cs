@@ -1742,6 +1742,40 @@ public sealed partial class CatalystService
         .Json("404", ApiJsonContext.Default.ErrorResponse);
 
     /// <summary>
+    /// GET /catalyst/v1/contest/by/slug/{slug}/awards
+    ///
+    /// コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+    /// </summary>
+    public async global::System.Threading.Tasks.Task<ContestAwardsResponse> GetCatalystV1ContestBySlugBySlugAwardsAsync(string slug, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+        => (await GetCatalystV1ContestBySlugBySlugAwardsWithResponseAsync(slug, requestOptions, cancellationToken).ConfigureAwait(false)).Data;
+
+    /// <summary>
+    /// GET /catalyst/v1/contest/by/slug/{slug}/awards
+    ///
+    /// コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+    /// </summary>
+    public global::System.Threading.Tasks.Task<ApiResult<ContestAwardsResponse>> GetCatalystV1ContestBySlugBySlugAwardsWithResponseAsync(string slug, RequestOptions? requestOptions = null, global::System.Threading.CancellationToken cancellationToken = default)
+    {
+        var values = new RequestValues()
+            .Path("slug", slug, ApiJsonContext.Default.String);
+        return _core.SendAsync(GetCatalystV1ContestBySlugBySlugAwardsSpec, values, ResponseDecoder.Json(ApiJsonContext.Default.ContestAwardsResponse), GetCatalystV1ContestBySlugBySlugAwardsErrors, requestOptions, cancellationToken);
+    }
+
+    private static readonly OperationSpec GetCatalystV1ContestBySlugBySlugAwardsSpec = new(
+        "getCatalystV1ContestBySlugBySlugAwards",
+        global::System.Net.Http.HttpMethod.Get,
+        "/catalyst/v1/contest/by/slug/{slug}/awards",
+        ["catalyst"],
+        [new SecurityRequirement([new SecurityScheme("bearerAuth", ["catalyst:contests:read"])]), new SecurityRequirement([])],
+        [new ParamSpec("slug", ParamLocation.Path, ParamStyle.Simple, false)],
+        null,
+        null,
+        new global::System.Collections.Generic.Dictionary<string, ResponseKind> { ["200"] = ResponseKind.Json, ["404"] = ResponseKind.Json });
+
+    private static readonly ErrorDecoders GetCatalystV1ContestBySlugBySlugAwardsErrors = new ErrorDecoders()
+        .Json("404", ApiJsonContext.Default.ErrorResponse);
+
+    /// <summary>
     /// GET /catalyst/v1/contest/by/slug/{slug}/participant-message
     ///
     /// コンテストの応募者全員へ送るメッセージ (参加賞など) と送信状況を取得します。主催者・共同運営者のみ取得できます

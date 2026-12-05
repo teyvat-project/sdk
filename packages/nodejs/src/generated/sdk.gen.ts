@@ -2,7 +2,7 @@
 
 import { client } from './client.gen.js';
 import type { Client, OperationSpec } from './core/index.js';
-import type { AccessTokenResponse, ActivitypubSettingsResponse, AddCatalystGallerySource, Album, AlbumBookResponse, AlbumMemberResponse, AlbumOrSmartAlbumResponse, AlbumResponse, AnnouncementResponse, BulkFollow, BulkStatusReactions, CatalystContentSettings, CatalystNewcomerStatusResponse, CatalystPrivacySettings, CatalystUserAcquisition, ContentSettingsResponse, ContestExclusion, ContestParticipantMessage, ContestParticipantMessageResponse, ContestResponse, ContestStatsResponse, CreateAlbumBook, CreateCatalystGallery, CreateCatalystGalleryDomain, CreateCatalystGallerySection, CreateCatalystGallerySectionItem, CreateCatalystReport, CreateCatalystWatchUser, CreateMetadata, CustomReactionListResponse, CustomReactionResponse, EditScheduledStatus, EditStatus, EpicleseAuthorResponse, EpicleseAuthorsResponse, EpicleseCreateAuthorRequest, EpicleseCreateEventRequest, EpicleseCreateWorldEditRequest, EpicleseCreateWorldRequest, EpicleseDenormalizedMetadataResponse, EpicleseEventResponse, EpicleseGroupResponse, EpicleseItemResponse, EpicleseItemsResponse, EpiclesePlatformResponse, EpicleseStatusMetadataResponse, EpicleseStatusesByItemResponse, EpicleseWorldResponse, EpicleseWorldsResponse, ErrorResponse, Fleet, FleetPreviewResponse, FleetReactionResponse, FleetReactionSymbolResponse, FleetResponse, FleetRingResponse, FleetViewerResponse, FollowSuggestionUserResponse, FollowingOrFollowersListResponse, GalleryDocumentResponse, GalleryPublicDocumentResponse, GalleryResponse, ImportDenormalizedMetadata, InsertOrRemoveStatusAlbum, InviteAlbumMember, LuckyV12Response, MediaUploadRequest, MediaUploadResponse, MetadataGroup, NotificationResponse, OauthErrorResponse, OriginalReactionResponse, PointBalanceResponse, PointLedgerResponse, PointRedemptionResponse, PointRewardResponse, PrivacySettingsResponse, ProfileTagResponse, ProfileTagSuggestionResponse, ProfileTagUsersResponse, RemoteFollowersListResponse, ReorderCatalystGallerySectionItems, ReorderCatalystGallerySections, RespondAlbumInvitation, RestoreCredentialAuthenticationOptionsRequest, RestoreCredentialCreationOptionsResponse, RestoreCredentialErrorResponse, RestoreCredentialRegistration, RestoreCredentialRequestOptionsResponse, RestoreCredentialResponse, RichTrendingItemResponse, ScheduleStatus, ScheduledStatusResponse, SmartAlbum, SmartAlbumResponse, Status, StatusReactionResponse, StatusV10Response, StatusV11Response, StatusV12Response, UnlockStatus, UpdateCatalystGallery, UpdateCatalystGalleryRevision, UpdateCatalystGallerySection, UpdateCatalystGallerySectionItem, UpdateCatalystWatchUser, UpdateProfileTags, UpsertCatalystGallerySectionItemOverride, User, UserRelationshipsCountResponse, UserRelationshipsResponse, UserResponse, UserWatchSubscriptionResponse, WeeklyThemeResponse, WeeklyThemeSponsorshipRequest, WeeklyThemeSponsorshipResponse, WeeklyThemeSubscription, WeeklyThemeSubscriptionResponse } from './types.gen.js';
+import type { AccessTokenResponse, ActivitypubSettingsResponse, AddCatalystGallerySource, Album, AlbumBookResponse, AlbumMemberResponse, AlbumOrSmartAlbumResponse, AlbumResponse, AnnouncementResponse, BulkFollow, BulkStatusReactions, CatalystContentSettings, CatalystNewcomerStatusResponse, CatalystPrivacySettings, CatalystUserAcquisition, ContentSettingsResponse, ContestAwardsResponse, ContestExclusion, ContestParticipantMessage, ContestParticipantMessageResponse, ContestResponse, ContestStatsResponse, CreateAlbumBook, CreateCatalystGallery, CreateCatalystGalleryDomain, CreateCatalystGallerySection, CreateCatalystGallerySectionItem, CreateCatalystReport, CreateCatalystWatchUser, CreateMetadata, CustomReactionListResponse, CustomReactionResponse, EditScheduledStatus, EditStatus, EpicleseAuthorResponse, EpicleseAuthorsResponse, EpicleseCreateAuthorRequest, EpicleseCreateEventRequest, EpicleseCreateWorldEditRequest, EpicleseCreateWorldRequest, EpicleseDenormalizedMetadataResponse, EpicleseEventResponse, EpicleseGroupResponse, EpicleseItemResponse, EpicleseItemsResponse, EpiclesePlatformResponse, EpicleseStatusMetadataResponse, EpicleseStatusesByItemResponse, EpicleseWorldResponse, EpicleseWorldsResponse, ErrorResponse, Fleet, FleetPreviewResponse, FleetReactionResponse, FleetReactionSymbolResponse, FleetResponse, FleetRingResponse, FleetViewerResponse, FollowSuggestionUserResponse, FollowingOrFollowersListResponse, GalleryDocumentResponse, GalleryPublicDocumentResponse, GalleryResponse, ImportDenormalizedMetadata, InsertOrRemoveStatusAlbum, InviteAlbumMember, LuckyV12Response, MediaUploadRequest, MediaUploadResponse, MetadataGroup, NotificationResponse, OauthErrorResponse, OriginalReactionResponse, PointBalanceResponse, PointLedgerResponse, PointRedemptionResponse, PointRewardResponse, PrivacySettingsResponse, ProfileTagResponse, ProfileTagSuggestionResponse, ProfileTagUsersResponse, RemoteFollowersListResponse, ReorderCatalystGallerySectionItems, ReorderCatalystGallerySections, RespondAlbumInvitation, RestoreCredentialAuthenticationOptionsRequest, RestoreCredentialCreationOptionsResponse, RestoreCredentialErrorResponse, RestoreCredentialRegistration, RestoreCredentialRequestOptionsResponse, RestoreCredentialResponse, RichTrendingItemResponse, ScheduleStatus, ScheduledStatusResponse, SmartAlbum, SmartAlbumResponse, Status, StatusReactionResponse, StatusV10Response, StatusV11Response, StatusV12Response, UnlockStatus, UpdateCatalystGallery, UpdateCatalystGalleryRevision, UpdateCatalystGallerySection, UpdateCatalystGallerySectionItem, UpdateCatalystWatchUser, UpdateProfileTags, UpsertCatalystGallerySectionItemOverride, User, UserRelationshipsCountResponse, UserRelationshipsResponse, UserResponse, UserWatchSubscriptionResponse, WeeklyThemeResponse, WeeklyThemeSponsorshipRequest, WeeklyThemeSponsorshipResponse, WeeklyThemeSubscription, WeeklyThemeSubscriptionResponse } from './types.gen.js';
 
 export type Options<TData, ThrowOnError extends boolean = boolean> = TData & {
   client?: Client<any>;
@@ -2077,6 +2077,44 @@ const getCatalystV1ContestBySlugBySlugSpec: OperationSpec = {
  */
 export const getCatalystV1ContestBySlugBySlug = <ThrowOnError extends boolean = false>(options: Options<GetCatalystV1ContestBySlugBySlugData, ThrowOnError>) =>
   (options.client ?? client).request<GetCatalystV1ContestBySlugBySlugResponse, GetCatalystV1ContestBySlugBySlugError, ThrowOnError>(getCatalystV1ContestBySlugBySlugSpec, options);
+
+export type GetCatalystV1ContestBySlugBySlugAwardsData = {
+  path: {
+    slug: string;
+  };
+};
+
+export type GetCatalystV1ContestBySlugBySlugAwardsResponses = {
+  200: ContestAwardsResponse;
+};
+
+export type GetCatalystV1ContestBySlugBySlugAwardsResponse = GetCatalystV1ContestBySlugBySlugAwardsResponses[keyof GetCatalystV1ContestBySlugBySlugAwardsResponses];
+
+export type GetCatalystV1ContestBySlugBySlugAwardsErrors = {
+  404: ErrorResponse;
+};
+
+export type GetCatalystV1ContestBySlugBySlugAwardsError = GetCatalystV1ContestBySlugBySlugAwardsErrors[keyof GetCatalystV1ContestBySlugBySlugAwardsErrors];
+
+const getCatalystV1ContestBySlugBySlugAwardsSpec: OperationSpec = {
+  operationName: 'getCatalystV1ContestBySlugBySlugAwards',
+  method: 'GET',
+  path: '/catalyst/v1/contest/by/slug/{slug}/awards',
+  tags: ['catalyst'],
+  security: [[{ scheme: 'bearerAuth', scopes: ['catalyst:contests:read'] }], []],
+  params: [
+    { name: 'slug', in: 'path', style: 'simple', explode: false },
+  ],
+  responses: { '200': 'json', '404': 'json' },
+};
+
+/**
+ * GET /catalyst/v1/contest/by/slug/{slug}/awards
+ *
+ * コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+ */
+export const getCatalystV1ContestBySlugBySlugAwards = <ThrowOnError extends boolean = false>(options: Options<GetCatalystV1ContestBySlugBySlugAwardsData, ThrowOnError>) =>
+  (options.client ?? client).request<GetCatalystV1ContestBySlugBySlugAwardsResponse, GetCatalystV1ContestBySlugBySlugAwardsError, ThrowOnError>(getCatalystV1ContestBySlugBySlugAwardsSpec, options);
 
 export type GetCatalystV1ContestBySlugBySlugParticipantMessageData = {
   path: {

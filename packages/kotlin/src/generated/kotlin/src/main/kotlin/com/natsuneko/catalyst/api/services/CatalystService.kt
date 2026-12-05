@@ -966,6 +966,25 @@ public class CatalystService internal constructor(private val core: ApiClientCor
     }
 
     /**
+     * GET /catalyst/v1/contest/by/slug/{slug}/awards
+     *
+     * コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+     */
+    public suspend fun getCatalystV1ContestBySlugBySlugAwards(slug: String, requestOptions: RequestOptions? = null): ContestAwardsResponse =
+        getCatalystV1ContestBySlugBySlugAwardsWithResponse(slug, requestOptions).data
+
+    /**
+     * GET /catalyst/v1/contest/by/slug/{slug}/awards
+     *
+     * コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+     */
+    public suspend fun getCatalystV1ContestBySlugBySlugAwardsWithResponse(slug: String, requestOptions: RequestOptions? = null): ApiResult<ContestAwardsResponse> {
+        val values = RequestValues()
+            .path("slug", slug, String.serializer())
+        return core.send(GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_AWARDS, values, ResponseDecoder.json(ContestAwardsResponse.serializer()), GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_AWARDS_ERRORS, requestOptions)
+    }
+
+    /**
      * GET /catalyst/v1/contest/by/slug/{slug}/participant-message
      *
      * コンテストの応募者全員へ送るメッセージ (参加賞など) と送信状況を取得します。主催者・共同運営者のみ取得できます
@@ -4318,6 +4337,21 @@ public class CatalystService internal constructor(private val core: ApiClientCor
         )
 
         val GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_ERRORS: ErrorDecoders = ErrorDecoders()
+            .json("404", ErrorResponse.serializer())
+
+        val GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_AWARDS: OperationSpec = OperationSpec(
+            "getCatalystV1ContestBySlugBySlugAwards",
+            HttpMethod.Get,
+            "/catalyst/v1/contest/by/slug/{slug}/awards",
+            listOf("catalyst"),
+            listOf(SecurityRequirement(listOf(SecurityScheme("bearerAuth", listOf("catalyst:contests:read")))), SecurityRequirement(emptyList())),
+            listOf(ParamSpec("slug", ParamLocation.Path, ParamStyle.Simple, false)),
+            null,
+            null,
+            mapOf("200" to ResponseKind.Json, "404" to ResponseKind.Json),
+        )
+
+        val GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_AWARDS_ERRORS: ErrorDecoders = ErrorDecoders()
             .json("404", ErrorResponse.serializer())
 
         val GET_CATALYST_V1_CONTEST_BY_SLUG_BY_SLUG_PARTICIPANT_MESSAGE: OperationSpec = OperationSpec(

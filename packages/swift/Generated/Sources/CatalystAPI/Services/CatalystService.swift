@@ -808,6 +808,22 @@ public struct CatalystService: Sendable {
         return try await core.send(Self.getCatalystV1ContestBySlugBySlugSpec, values, decoder: .json(GetCatalystV1ContestBySlugBySlugResponse200.self), errors: Self.getCatalystV1ContestBySlugBySlugErrors, options: options)
     }
 
+    /// GET /catalyst/v1/contest/by/slug/{slug}/awards
+    ///
+    /// コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+    public func getCatalystV1ContestBySlugBySlugAwards(slug: String, options: RequestOptions? = nil) async throws -> ContestAwardsResponse {
+        try await getCatalystV1ContestBySlugBySlugAwardsWithResponse(slug: slug, options: options).data
+    }
+
+    /// GET /catalyst/v1/contest/by/slug/{slug}/awards
+    ///
+    /// コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+    public func getCatalystV1ContestBySlugBySlugAwardsWithResponse(slug: String, options: RequestOptions? = nil) async throws -> ApiResult<ContestAwardsResponse> {
+        var values = RequestValues()
+        try values.path("slug", slug)
+        return try await core.send(Self.getCatalystV1ContestBySlugBySlugAwardsSpec, values, decoder: .json(ContestAwardsResponse.self), errors: Self.getCatalystV1ContestBySlugBySlugAwardsErrors, options: options)
+    }
+
     /// GET /catalyst/v1/contest/by/slug/{slug}/participant-message
     ///
     /// コンテストの応募者全員へ送るメッセージ (参加賞など) と送信状況を取得します。主催者・共同運営者のみ取得できます
@@ -3996,6 +4012,24 @@ extension CatalystService {
     )
 
     static let getCatalystV1ContestBySlugBySlugErrors = ErrorDecoders()
+        .json("404", ErrorResponse.self)
+
+    static let getCatalystV1ContestBySlugBySlugAwardsSpec = OperationSpec(
+        operationName: "getCatalystV1ContestBySlugBySlugAwards",
+        method: .get,
+        path: "/catalyst/v1/contest/by/slug/{slug}/awards",
+        tags: ["catalyst"],
+        security: [
+            SecurityRequirement([SecurityScheme("bearerAuth", scopes: ["catalyst:contests:read"])]),
+            SecurityRequirement([]),
+        ],
+        params: [
+            ParamSpec("slug", .path, .simple, explode: false),
+        ],
+        responses: ["200": .json, "404": .json]
+    )
+
+    static let getCatalystV1ContestBySlugBySlugAwardsErrors = ErrorDecoders()
         .json("404", ErrorResponse.self)
 
     static let getCatalystV1ContestBySlugBySlugParticipantMessageSpec = OperationSpec(

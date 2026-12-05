@@ -355,6 +355,73 @@ export type ContentSettingsResponse = {
   showSensitiveMedia: boolean;
 };
 
+export type ContestAwardsResponse = {
+  awards: {
+    id: string;
+    name: string;
+    winners: {
+      isFirstPost?: boolean;
+      id: string;
+      body: string;
+      createdAt: string;
+      user: {
+        id: string;
+        screenName: string;
+        displayName: string;
+        profile: {
+          iconUrl: string;
+          bannerUrl: string;
+          bio: string;
+          website: string;
+          additionalWebsites: string[];
+        } | null;
+        profileEmoji?: {
+          type: 'standard';
+          value: string;
+          imageUrl: string;
+        } | {
+          type: 'custom';
+          id: string;
+          shortcode: string;
+          displayName: string;
+          imageUrl: string;
+          width: number;
+          height: number;
+        } | null;
+      };
+      medias: {
+        id: string;
+        alt: string;
+        url: string;
+        order: number;
+        metadata: {
+          width: number | null;
+          height: number | null;
+          isSensitive: boolean;
+          isSpoiler: boolean;
+        } | null;
+        privacyMetadata?: boolean;
+        blurhash?: string | null;
+        hasReference: boolean;
+      }[];
+      contest?: unknown;
+      weeklyTheme?: unknown;
+      locked?: boolean;
+      reactions?: unknown;
+      message: string | null;
+      commentary: string | null;
+      attachment?: {
+        name: string;
+        id: string;
+      } | null;
+    }[];
+    order: number;
+    count: number;
+    remaining: number;
+    everyone: boolean;
+  }[];
+};
+
 export type ContestExclusion = {
   reason: 'theme_mismatch' | 'multiple_entries' | 'media_limit_exceeded' | 'sensitive_content' | 'terms_violation' | 'other';
   note?: string;

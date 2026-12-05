@@ -52,6 +52,7 @@ import {
   getCatalystV1ContentSettings,
   getCatalystV1ContestByMe,
   getCatalystV1ContestBySlugBySlug,
+  getCatalystV1ContestBySlugBySlugAwards,
   getCatalystV1ContestBySlugBySlugParticipantMessage,
   getCatalystV1ContestBySlugBySlugStats,
   getCatalystV1ContestBySlugBySlugTimeline,
@@ -271,6 +272,7 @@ import type {
   GetCatalystV1AnnouncementsData,
   GetCatalystV1ContentSettingsData,
   GetCatalystV1ContestByMeData,
+  GetCatalystV1ContestBySlugBySlugAwardsData,
   GetCatalystV1ContestBySlugBySlugData,
   GetCatalystV1ContestBySlugBySlugParticipantMessageData,
   GetCatalystV1ContestBySlugBySlugStatsData,
@@ -693,6 +695,15 @@ export function createFacade(client: Client<ApiAuth>) {
                  */
                 get: <ThrowOnError extends boolean = false>(options: Omit<Options<GetCatalystV1ContestBySlugBySlugData, ThrowOnError>, 'client'>) =>
                   getCatalystV1ContestBySlugBySlug<ThrowOnError>({ ...options, client }),
+                awards: {
+                  /**
+                   * GET /catalyst/v1/contest/by/slug/{slug}/awards
+                   *
+                   * コンテストの結果 (賞ごとの受賞作品と審査員の寸評) を取得します。結果発表後 (コンテストの state が closed) は、アクセストークン無しでも取得できます。結果発表前は、コンテストの運営 (主催者・contributor・collaborator) 以外には空の配列を返します。受賞者宛てのメッセージ (message) と残り枠 (remaining) は運営にだけ返し、それ以外には null と 0 を返します。公開範囲が public / quiet_public 以外の受賞作品と、モデレーションで非表示にされた受賞作品は、運営以外には返しません。
+                   */
+                  get: <ThrowOnError extends boolean = false>(options: Omit<Options<GetCatalystV1ContestBySlugBySlugAwardsData, ThrowOnError>, 'client'>) =>
+                    getCatalystV1ContestBySlugBySlugAwards<ThrowOnError>({ ...options, client }),
+                },
                 exclusions: {
                   status: {
                     /**
