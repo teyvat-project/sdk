@@ -17,7 +17,7 @@ java {
 }
 
 dependencies {
-    api("io.ktor:ktor-client-core:3.6.0")
+    api("io.ktor:ktor-client-core:3.6.2")
     api("org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0")
 
     testImplementation(kotlin("test"))
